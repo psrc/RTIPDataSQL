@@ -1,5 +1,7 @@
 CREATE ROLE [db_spexecute]
 AUTHORIZATION [dbo]
+EXEC sp_addrolemember N'db_spexecute', N'PSRC\EHogan'
+
 GO
 ALTER ROLE [db_spexecute] ADD MEMBER [PSRC\DCox]
 GO

@@ -1,0 +1,5 @@
+IF NOT EXISTS (SELECT * FROM master.dbo.syslogins WHERE loginname = N'PSRC\EHogan')
+CREATE LOGIN [PSRC\EHogan] FROM WINDOWS
+GO
+CREATE USER [PSRC\EHogan] FOR LOGIN [PSRC\EHogan]
+GO

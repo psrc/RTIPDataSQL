@@ -1,3 +1,5 @@
+
+EXEC sp_addrolemember N'db_datareader', N'PSRC\EHogan'
 ALTER ROLE [db_datareader] ADD MEMBER [guest]
 GO
 ALTER ROLE [db_datareader] ADD MEMBER [PSRC]
