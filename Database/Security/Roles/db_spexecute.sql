@@ -1,5 +1,7 @@
 CREATE ROLE [db_spexecute]
 AUTHORIZATION [dbo]
+EXEC sp_addrolemember N'db_spexecute', N'PSRC\HShepard'
+
 EXEC sp_addrolemember N'db_spexecute', N'PSRC\JQuick'
 
 EXEC sp_addrolemember N'db_spexecute', N'PSRC\EHogan'

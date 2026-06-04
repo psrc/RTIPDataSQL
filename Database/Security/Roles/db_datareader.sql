@@ -1,4 +1,6 @@
 
+EXEC sp_addrolemember N'db_datareader', N'PSRC\HShepard'
+
 EXEC sp_addrolemember N'db_datareader', N'PSRC\EHogan'
 ALTER ROLE [db_datareader] ADD MEMBER [guest]
 GO

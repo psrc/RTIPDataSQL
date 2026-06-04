@@ -1,7 +1,8 @@
 CREATE TABLE [dbo].[tblFunctionalClass]
 (
 [FunctionalClassNo] [smallint] NOT NULL,
-[Explanation] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+[Explanation] [nvarchar] (50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+[FFC_Code] [tinyint] NULL
 ) ON [PRIMARY]
 GO
 ALTER TABLE [dbo].[tblFunctionalClass] ADD CONSTRAINT [aaaaatblFunctionalClass_PK] PRIMARY KEY NONCLUSTERED ([FunctionalClassNo]) WITH (FILLFACTOR=90) ON [PRIMARY]

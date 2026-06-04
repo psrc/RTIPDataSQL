@@ -2,14 +2,6 @@ SET QUOTED_IDENTIFIER ON
 GO
 SET ANSI_NULLS ON
 GO
-
-
-
-
-
-
-
-
 CREATE FUNCTION  [dbo].[tipfn_STIP_export_prep]
 	(
 	@STIP_YR INT,
@@ -62,7 +54,7 @@ SELECT
 	'' as UtilityCodeSewer,
 	'' as UtilityCodeTelephone,
 	'' as UtilityCodeWater,
-	r.FunctionalClassNo as FunctionalClass,
+	fc.FFC_Code as FunctionalClass,
 	'' as ProjectNotes,
 	'' as HearingDate,
 	'' as AdoptionDate,
@@ -99,6 +91,7 @@ FROM
 	dbo.tipfn_PredictRTIP(@AMEND, @TIP_ID) r
 	JOIN dbo.tipfn_PredictFinancial(@AMEND, @TIP_ID, @STIP_YR) f ON r.ProjNo = f.ProjNo
 	LEFT join tipfn_PredictTotalProjectCost(@AMEND) tpc on r.ProjNo = tpc.ProjID
+	left join tblFunctionalClass fc on r.FunctionalClassNo = fc.FunctionalClassNo
 	JOIN tblAgency a ON r.Agency = a.AgencyNo
 	JOIN tblCounty c ON r.CountyNo = c.CountyNo
 	JOIN tblPhase p ON f.PhaseCodeNo = p.[Order]
@@ -110,13 +103,4 @@ FROM
 	JOIN dbo.tipfn_ExpenditureYearByProject(@AMEND, @TIP_ID, @STIP_YR) as ex ON f.ProjNo = ex.ProjNo
 	LEFT JOIN (select ProjNo from dbo.tipfn_ListROWProjects(@AMEND, @TIP_ID, @STIP_YR)) AS row ON r.ProjNo = row.ProjNo
 where f.chkRetrofit = 0
-
---SELECT * FROM dbo.tipfn_PredictFinancial('09-22', 12, 2011)
-
-
-
-
-
-
-
 GO
