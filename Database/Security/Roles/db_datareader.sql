@@ -24,8 +24,6 @@ ALTER ROLE [db_datareader] ADD MEMBER [PSRC\MStepleton]
 GO
 ALTER ROLE [db_datareader] ADD MEMBER [PSRC\NJohnson]
 GO
-ALTER ROLE [db_datareader] ADD MEMBER [PSRC\ONg]
-GO
 ALTER ROLE [db_datareader] ADD MEMBER [PSRC\Triskelle]
 GO
 ALTER ROLE [db_datareader] ADD MEMBER [sde]

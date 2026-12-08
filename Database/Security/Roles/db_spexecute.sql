@@ -19,8 +19,6 @@ ALTER ROLE [db_spexecute] ADD MEMBER [PSRC\MStepleton]
 GO
 ALTER ROLE [db_spexecute] ADD MEMBER [PSRC\NJohnson]
 GO
-ALTER ROLE [db_spexecute] ADD MEMBER [PSRC\ONg]
-GO
 ALTER ROLE [db_spexecute] ADD MEMBER [PSRC\Triskelle]
 GO
 ALTER ROLE [db_spexecute] ADD MEMBER [Triskelle]

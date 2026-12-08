@@ -18,5 +18,3 @@ ALTER ROLE [db_datawriter] ADD MEMBER [PSRC\MStepleton]
 GO
 ALTER ROLE [db_datawriter] ADD MEMBER [PSRC\NJohnson]
 GO
-ALTER ROLE [db_datawriter] ADD MEMBER [PSRC\ONg]
-GO
